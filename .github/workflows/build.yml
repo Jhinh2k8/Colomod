@@ -13,10 +13,11 @@ jobs:
           dotnet-version: '10.0.x'
       - name: Unzip source
         run: unzip -q ColonyAssist-source.zip -d proj
-      - name: Retarget to net10.0
+      - name: Patch project
         run: |
           sed -i 's|<TargetFramework>net472</TargetFramework>|<TargetFramework>net10.0</TargetFramework>|' proj/Source/ColonyAssist.csproj
           sed -i '/NETFramework.ReferenceAssemblies/d' proj/Source/ColonyAssist.csproj
+          sed -i '1i using RimWorld.Planet;' proj/Source/Actions.cs proj/Source/MainTabWindow_ColonyAssist.Rows.cs
       - name: Build
         run: dotnet build proj/Source/ColonyAssist.csproj -c Release
       - name: Package
